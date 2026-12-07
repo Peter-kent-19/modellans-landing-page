@@ -4,25 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Modellan’s Scent & Touch | Where beauty meets fragrance</title>
-    <meta name="description" content="Hair styling, frontal installation, wig revamping, nails, lashes, hair accessories, perfumes and skincare in Ife, Ibadan. Delivery nationwide.">
+    <meta
+        name="description"
+        content="Hair styling, frontal installation, wig revamping, nails, lashes, hair accessories, perfumes and skincare in Ife, Ibadan. Delivery nationwide."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
+    
     <style>
         :root {
-            --blush: #fff1f6;
-            --petal: #ffd9e6;
-            --rose: #e0457b;
-            --berry: #b0145a;
-            --plum: #3a0f26;
+            --white: #fff;     
+            --blush: #fff1f6; /* faint pink */
+            --petal: #ffd9e6; /* soft pink */
+            --rose: #e0457b; /* actual pink */
+            --berry: #b0145a; /* strong pink */
+            --plum: #3a0f26; /* very dark pink */
             --gold: #c9a24a;
             --ink: #2b1320;
-            --white: #fff;
-
-            --serif: "Playfair Display", Georgia, serif;
+            --muted: #7a6270;
+            --line: #f0dce5;
             --script: "Dancing Script", "Brush Script MT", cursive;
+            --serif: "Playfair Display", Georgia, serif;
             --sans: "Poppins", system-ui, sans-serif;
         }
 
@@ -34,18 +45,24 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 76px;
         }
 
         body {
             font-family: var(--sans);
             color: var(--ink);
-            background: var(--blush);
+            background: #fff;
             line-height: 1.6;
             overflow-x: hidden;
         }
 
         a {
             color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
         }
 
         :focus-visible {
@@ -54,85 +71,317 @@
         }
 
         .wrap {
-            max-width: 1080px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
 
-        /* Scroll animation: fade up into position */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity .8s ease, transform .8s ease;
-            transition-delay: var(--d, 0s);
+        section {
+            padding: 80px 0;
         }
 
-        .reveal.show {
-            opacity: 1;
-            transform: none;
+        .tint {
+            background: var(--blush);
         }
 
-        /* Header */
+        .pink {
+            background: var(--petal);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--berry);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        h1,
+        h2 {
+            font-family: var(--serif);
+            font-weight: 600;
+            color: var(--plum);
+            line-height: 1.12;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+        }
+
+        h2 {
+            font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+        }
+
+        p.t {
+            color: var(--muted);
+            font-weight: 300;
+            font-size: .92rem;
+            margin: 14px 0 24px;
+            max-width: 46ch;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            border: 1.5px solid var(--berry);
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: var(--sans);
+            transition: background .25s, color .25s, border-color .25s;
+        }
+
+        .btn.fill {
+            background: var(--berry);
+            color: #fff;
+        }
+
+        .btn.fill:hover {
+            background: var(--plum);
+            border-color: var(--plum);
+        }
+
+        .btn.line {
+            background: transparent;
+            color: var(--berry);
+        }
+
+        .btn.line:hover {
+            background: var(--petal);
+        }
+
+        .btn.sm {
+            padding: 8px 18px;
+            font-size: .7rem;
+        }
+
+        .link {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--berry);
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        /* Placeholders (replace with <img>) */
+        .ph {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6ef, #f5b8d0);
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--berry);
+            border-radius: 6px;
+        }
+
+        .ph::after {
+            content: attr(data-label);
+            font-size: .74rem;
+            font-weight: 500;
+            letter-spacing: .06em;
+            padding: 12px;
+            opacity: .75;
+        }
+
+        .ph img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
 
         header {
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 20;
             background: rgba(255, 241, 246, .92);
             backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--petal);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        header.scrolled {
+            border-color: var(--line);
+            box-shadow: 0 4px 18px rgba(58, 15, 38, .07);
         }
 
         header .wrap {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
+            height: 68px;
         }
 
         .logo {
             font-family: var(--serif);
-            font-weight: 800;
-            font-size: 1.15rem;
+            font-weight: 700;
+            font-size: 1.3rem;
             color: var(--plum);
-            text-decoration: none;
         }
 
         .logo span {
-            color: var(--gold);
-        }
-
-        nav a {
-            margin-left: 20px;
-            font-size: .9rem;
-            font-weight: 500;
-            text-decoration: none;
-            color: var(--plum);
-        }
-
-        nav a:hover {
             color: var(--rose);
         }
 
-        nav a.keep {
-            padding: 8px 22px;
-            border-radius: 999px;
-            border: 2px solid var(--berry);
+        .hactions {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wabtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .wabtn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .burger {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid var(--berry);
             background: transparent;
-            color: var(--berry);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            padding: 0;
+            transition: background .25s;
+        }
+
+        .burger:hover,
+        .burger[aria-expanded="true"] {
+            background: var(--petal);
+        }
+
+        .bars,
+        .bars::before,
+        .bars::after {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--berry);
+            border-radius: 2px;
+        }
+
+        .bars {
+            position: relative;
+            transition: background .2s;
+        }
+
+        .bars::before,
+        .bars::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            transition: top .25s, transform .25s;
+        }
+
+        .bars::before {
+            top: -6px;
+        }
+
+        .bars::after {
+            top: 6px;
+        }
+
+        .burger[aria-expanded="true"] .bars {
+            background: transparent;
+        }
+
+        .burger[aria-expanded="true"] .bars::before {
+            top: 0;
+            transform: rotate(45deg);
+        }
+
+        .burger[aria-expanded="true"] .bars::after {
+            top: 0;
+            transform: rotate(-45deg);
+        }
+
+        .navpanel {
+            position: absolute;
+            top: calc(100% + 14px);
+            right: 0;
+            width: min(260px, calc(100vw - 48px));
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 18px 40px rgba(58, 15, 38, .16);
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity .25s, transform .25s, visibility .25s;
+        }
+
+        .navpanel.open {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .navpanel a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            color: var(--plum);
             font-weight: 600;
         }
 
-        nav a.keep:hover {
-            background: var(--petal);
+        .navpanel a::after {
+            content: "→";
+            font-family: var(--sans);
+            font-size: .9rem;
+            color: var(--rose);
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: opacity .2s, transform .2s;
+        }
+
+        .navpanel a:hover {
+            background: var(--blush);
             color: var(--berry);
+        }
+
+        .navpanel a:hover::after {
+            opacity: 1;
+            transform: none;
         }
 
         /* Hero */
 
         .hero {
-            padding: 64px 0 72px;
+            padding: 20px 0 72px;
             background:
                 radial-gradient(circle at 85% 10%, var(--petal) 0, transparent 45%),
                 var(--blush);
@@ -141,7 +390,8 @@
         .hero .wrap {
             display: grid;
             grid-template-columns: 1.1fr .9fr;
-            gap: 40px;
+            gap: 50px;
+            padding-top: 20px;
             align-items: center;
         }
 
@@ -210,6 +460,7 @@
             max-width: 300px;
             height: 300px;
             aspect-ratio: 1;
+            order: 2;
             border-radius: 50%;
             background: linear-gradient(145deg, var(--berry), var(--rose));
             display: grid;
@@ -223,13 +474,38 @@
             padding: 24px;
         }
 
-        .badge .m {
-            font-family: var(--serif);
-            font-weight: 800;
-            font-size: 5.5rem;
-            line-height: 1;
-            color: var(--gold);
+            
+        .badge div{
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
+        .badge div img{
+            margin-top: -20px;
+            height: 110%;
+            width: 110%;
+            object-fit: cover;
+            object-position: center
+        }
+
+        img{
+            height: 100%;
+            width: 100%;
+            object-fit: cover
+        }
+
+
+        .hero .wrap {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+
+        
 
         .badge .n {
             font-family: var(--serif);
@@ -243,6 +519,17 @@
             margin-top: 6px;
             opacity: .9;
         }
+        @keyframes heroUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: none; }
+        }
+        
+        .hero .wrap > div {
+            animation: heroUp .8s ease both;
+        }
+        
+        .hero .wrap > div:not(.badge) { animation-delay: .1s; }  /* text */
+        .hero .wrap > .badge          { animation-delay: .35s; } /* circle */
 
         /* Sections */
 
@@ -261,42 +548,138 @@
             margin-top: 10px;
             max-width: 56ch;
         }
+        /* Trust strip */
+        .trust {
+            padding: 34px 0;
+            border-bottom: 1px solid var(--line);
+            background: var(--plum);
+            
+        }
 
-        /* Services */
-
-        .grid {
+        .trust .wrap {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-top: 36px;
+            gap: 30px;
+            text-align: center;
         }
 
-        .card {
-            background: var(--white);
-            border: 1px solid var(--gold);
-            border-radius: 18px;
-            padding: 26px 20px;
+
+        .trust svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin-bottom: 8px;
         }
 
-        .card h3 {
+        .trust b {
+            display: block;
             font-family: var(--serif);
-            font-size: 1.15rem;
-            color: var(--berry);
+            font-size: 1.02rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .trust span {
+            font-size: .76rem;
+            color: var(--white);
+            font-weight: 300;
+        }
+
+        /* What we offer */
+        #offer p.t {
+            margin: 14px auto 34px;
+        }
+
+        .offer-card {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            text-align: left;
+            transition: box-shadow .3s, border-color .3s;
+        }
+
+        .offer-card:hover {
+            border-color: var(--petal);
+            box-shadow: 0 14px 34px rgba(58, 15, 38, .1);
+        }
+
+        .offer-card .ph {
+            aspect-ratio: 4/3;
+            border-radius: 0;
+        }
+
+        .offer-body {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 36px 20px 22px;
+        }
+
+        .offer-icon {
+            position: absolute;
+            top: -24px;
+            left: 20px;
+            z-index: 3;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--berry);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 0 4px #fff;
+        }
+
+        .offer-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .offer-card h3 {
+            font-family: var(--serif);
+            font-size: 1.1rem;
+            color: var(--plum);
+            font-weight: 600;
             margin-bottom: 10px;
         }
 
-        .card ul {
-            list-style: none;
+        .offer-card ul {
+            margin-bottom: 18px;
         }
 
-        .card li {
-            padding: 5px 0;
-            font-size: .93rem;
-            border-top: 1px dashed var(--petal);
+        .offer-card li {
+            position: relative;
+            padding: 3px 0 3px 16px;
+            font-size: .84rem;
+            font-weight: 300;
+            color: var(--muted);
         }
 
-        .card li:first-child {
-            border-top: 0;
+        .offer-card li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: .85em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--rose);
+        }
+
+        .offer-card .link {
+            margin-top: auto;
         }
 
         /* Why */
@@ -306,7 +689,7 @@
             color: var(--white);
         }
 
-        .why h2 {
+        .why .wrap h2 {
             color: var(--white);
         }
 
@@ -332,6 +715,221 @@
             font-size: .95rem;
             color: var(--petal);
         }
+
+
+        /* Split sections */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .split .ph.big {
+            aspect-ratio: 1/1.05;
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .tile {
+            position: relative;
+            display: block;
+        }
+
+        .tile .ph {
+            aspect-ratio: 3/4;
+        }
+
+        .tile .cap {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            z-index: 3;
+            background: rgba(58, 15, 38, .78);
+            color: #fff;
+            font-size: .58rem;
+            letter-spacing: .12em;
+            padding: 5px 6px;
+            border-radius: 999px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .checks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            margin: 20px 0 28px;
+        }
+
+        .checks li {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: .84rem;
+        }
+
+        .checks li::before {
+            content: "✓";
+            flex: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--berry);
+            color: #fff;
+            font-size: .68rem;
+            display: grid;
+            place-items: center;
+        }
+
+        /* Fresh in store */
+        .fresh .wrap {
+            display: grid;
+            grid-template-columns: .8fr 2.2fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .cards {
+            display: grid;
+            gap: 18px;
+        }
+
+        .c4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .c3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .card {
+            display: block;
+        }
+
+        .card .ph {
+            aspect-ratio: 1/1.1;
+            margin-bottom: 12px;
+        }
+
+        .c3 .card .ph {
+            aspect-ratio: 4/3;
+        }
+
+        .card h3 {
+            font-family: var(--serif);
+            font-size: 1rem;
+            color: var(--plum);
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: .78rem;
+            color: var(--muted);
+            margin: 2px 0 8px;
+            font-weight: 300;
+        }
+
+        .card:hover .link {
+            text-decoration: underline;
+        }
+
+        /* Nails */
+        .panel .ph {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #f5b8d0, #e0457b);
+        }
+
+        .panel .ph::after {
+            color: #fff;
+        }
+
+        /* Shop */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin: 20px 0 34px;
+        }
+
+        .tabs button {
+            background: none;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            padding: 4px 2px;
+            font: inherit;
+            font-size: .82rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .tabs button.on {
+            color: var(--plum);
+            border-color: var(--berry);
+            font-weight: 500;
+        }
+
+        .card[hidden] {
+            display: none;
+        }
+
+        /* Promise */
+        .promise {
+            padding: 0;
+            background: var(--plum);
+            color: #fff;
+        }
+
+        .promise .wrap {
+            max-width: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .promise .txt {
+            padding: 80px max(24px, calc((100vw - 1120px)/2)) 80px 24px;
+            padding-left: max(24px, calc((100vw - 1120px)/2));
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .promise h2 {
+            color: #fff;
+        }
+
+        .promise .eyebrow {
+            color: var(--petal);
+        }
+
+        .promise p.t {
+            color: var(--petal);
+        }
+
+        .promise .ph {
+            border-radius: 0;
+            min-height: 380px;
+            height: 100%;
+        }
+
+        .promise .btn.line {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .promise .btn.line:hover {
+            background: rgba(255, 255, 255, .15);
+        }
+
 
         /* Contact */
 
@@ -377,7 +975,6 @@
         .contact .btn:hover {
             background: var(--petal);
         }
-
         /* Footer */
 
         footer {
@@ -388,6 +985,9 @@
             color: var(--berry);
         }
 
+        footer small b a{
+            font-style: underline
+        }
         footer small {
             display: block;
             font-family: var(--sans);
@@ -397,42 +997,157 @@
             opacity: .7;
         }
 
+
+        /* Scroll fade-up */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity .8s ease, transform .8s ease;
+            transition-delay: var(--d, 0s);
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        
+
+        .wa-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: rgba(58, 15, 38, .55);
+            backdrop-filter: blur(3px);
+        }
+        
+        .wa-modal[hidden] { display: none; }
+        
+        .wa-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px 24px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(58, 15, 38, .3);
+            animation: heroUp .3s ease both;
+        }
+        
+        .wa-box h3 {
+            font-family: var(--serif);
+            color: var(--plum);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        
+        .wa-box p {
+            color: var(--muted);
+            font-size: .9rem;
+            font-weight: 300;
+        }
+        
+        .wa-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+        
+
+        .links{
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr 
+        }
+        
+        
         /* Responsive */
 
-        @media (max-width: 860px) {
-            .hero .wrap {
+        
+        @media (max-width: 900px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .topbar .r {
+                display: none;
+            }
+
+            .hero .wrap,
+            .split,
+            .fresh .wrap {
                 grid-template-columns: 1fr;
+                gap: 34px;
+                text-align: center;
             }
 
-            .badge {
-                order: -1;
-                width: min(240px, 70vw);
+            .btns {
+                justify-content: center
+            }
+            .badge{
+                order: 0;
             }
 
-            .badge .m {
-                font-size: 4rem;
+
+            .heroimg .ph {
+                max-height: 420px;
             }
 
-            .grid {
+            .float {
+                left: 12px;
+            }
+
+            .trust .wrap {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .points {
+            .c4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .promise .wrap {
                 grid-template-columns: 1fr;
             }
 
-            .contact .box {
-                grid-template-columns: 1fr;
-                padding: 32px 22px;
+            .promise .txt {
+                padding: 56px 24px;
             }
 
-            nav a:not(.keep) {
+            .strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .strip .ph:nth-child(n+4) {
                 display: none;
+            }
+
+            .fgrid {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
-        @media (max-width: 480px) {
-            .grid {
+        @media (max-width: 560px) {
+            .offer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .c3 {
+                grid-template-columns: 1fr;
+            }
+
+            .tiles {
+                gap: 8px;
+            }
+
+            .checks {
+                grid-template-columns: 1fr;
+            }
+
+            .fgrid {
                 grid-template-columns: 1fr;
             }
         }
@@ -442,37 +1157,92 @@
                 scroll-behavior: auto;
             }
 
+            .navpanel,
+            .navpanel a::after,
+            .bars::before,
+            .bars::after {
+                transition: none;
+            }
+
             .reveal {
                 opacity: 1;
                 transform: none;
                 transition: none;
             }
+
+            .hero .wrap > div { animation: none; }
+        }
+
+
+
+
+        @media (max-width: 860px) {
+
+            .points {
+                grid-template-columns: 1fr;
+            }
+
+            .contact .box {
+                grid-template-columns: 1fr;
+                padding: 32px 22px;
+            }
+            .links{
+                grid-template-columns: 1fr
+            }
         }
     </style>
-</head>
 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-HZYNPMDP80');
+    </script>
+    
+</head>
 <body>
 
-    <!-- Header -->
-
-    <header>
+    <header id="">
         <div class="wrap">
-            <a class="logo" href="#top">M<span>.</span> Modellan’s</a>
-
-            <nav>
-                <a href="#offer">What we offer</a>
-                <a href="#why">Why us</a>
-                <a class="keep" href="#contact">Contact</a>
-            </nav>
+            <a class="logo" href="#top">Modellans<span></span></a>
+            <div class="hactions">
+                <a
+                    class="btn line sm wa wabtn"
+                    href="#contact"
+                    data-msg="Hello Modellan’s, I’d like to place an order or book a service."
+                >
+                    Contact us
+                </a>
+                <button
+                    class="burger"
+                    id="burger"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="navpanel"
+                >
+                    <span class="bars"></span>
+                </button>
+                <nav class="navpanel" id="navpanel" aria-label="Main menu">
+                    <a href="#top">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#about">About</a>
+                    <a href="https://chat.whatsapp.com/EKznzGCfocK2dHY9b75ZFM?s=cl&p=a&mlu=4&ilr=4">Join Whatsapp Group</a>
+                </nav>
+            </div>
         </div>
     </header>
 
-    <main id="top">
-
+    <main>
         <!-- Hero -->
 
-        <div class="hero">
+        <div class="hero" id="top">
             <div class="wrap">
+                <div class="badge" role="img" aria-label="Modellan’s Scent and Touch logo">
+                    <div>
+                        <img src="images/logo.png" alt="">
+                    </div>
+                </div>
 
                 <div>
                     <h1>
@@ -494,78 +1264,148 @@
                             Order on WhatsApp
                         </a>
 
-                        <a class="btn ghost" href="#offer">
-                            See what we offer
+                        <a class="btn ghost" href="">
+                            Our Store
                         </a>
                     </div>
                 </div>
 
-                <div class="badge" role="img" aria-label="Modellan’s Scent and Touch logo">
-                    <div>
-                        <div class="m">M</div>
-                        <div class="n">Modellan’s</div>
-                        <div class="s">Scent &amp; Touch</div>
-                    </div>
-                </div>
 
             </div>
         </div>
 
-        <!-- Services -->
-
-        <section id="offer">
+        <!-- Trust strip -->
+        <div class="trust">
             <div class="wrap">
+                <div>
+                    <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 1 0 0-.01M17 19a1.5 1.5 0 1 0 0-.01"/></svg>
+                    <b>Nationwide Delivery</b>
+                    <span>We send your order to your door.</span>
+                </div>
+                <div>
+                    <svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/></svg>
+                    <b>Affordable Prices</b>
+                    <span>Glam that doesn’t cost a fortune.</span>
+                </div>
+                <div>
+                    <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>
+                    <b>Services + Products</b>
+                    <span>Get styled and shop in one place.</span>
+                </div>
+                <div>
+                    <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                    <b>Easy Ordering</b>
+                    <span>Book or order on WhatsApp.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- What we offer -->
+        <section class="tint" id="services">
+            <div class="wrap center">
+                <span class="eyebrow">Services &amp; products</span>
                 <h2>What we offer</h2>
-
-                <p class="lead">
-                    Services to book and products to take home, all in one place.
-                </p>
-
-                <div class="grid">
-
-                    <article class="card">
-                        <h3>Hair services</h3>
-
-                        <ul>
-                            <li>Styling</li>
-                            <li>Frontal installation</li>
-                            <li>Wig revamping</li>
-                        </ul>
+                <p class="t">Services to book and products to take home, all in one place.</p>
+                <div class="cards c4 offer-grid">
+                    <article class="offer-card">
+                        <div class="ph" data-label="Hair photo">
+                            <img src="images/wigRevamping.jpeg" alt="">
+                        </div>
+                        <div class="offer-body">
+                            <div class="offer-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8l11 9M8.5 16l11-9"/></svg>
+                            </div>
+                            <h3>Hair Services</h3>
+                            <ul>
+                                <li>Styling</li>
+                                <li>Frontal installation</li>
+                                <li>Wig revamping</li>
+                            </ul>
+                            <a
+                                class="link wa"
+                                href="#contact"
+                                data-msg="Hi Modellan’s, I’d like to know more about your hair services."
+                            >
+                                Ask on WhatsApp →
+                            </a>
+                        </div>
                     </article>
-
-                    <article class="card">
-                        <h3>Beauty services</h3>
-
-                        <ul>
-                            <li>Nails</li>
-                            <li>Lashes</li>
-                        </ul>
+                            
+                    <article class="offer-card">
+                        <div class="ph" data-label="Nails &amp; lashes photo">
+                            <img src="images/nail_and_lashes.jpeg" alt="">
+                        </div>
+                        <div class="offer-body">
+                            <div class="offer-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/></svg>
+                            </div>
+                            <h3>Beauty Services</h3>
+                            <ul>
+                                <li>Nails</li>
+                                <li>Lashes</li>
+                            </ul>
+                            <a
+                                class="link wa"
+                                href="#contact"
+                                data-msg="Hi Modellan’s, I’d like to know more about your nails and lashes."
+                            >
+                                Ask on WhatsApp →
+                            </a>
+                        </div>
                     </article>
-
-                    <article class="card">
-                        <h3>Beauty accessories</h3>
-
-                        <ul>
-                            <li>Hair accessories</li>
-                            <li>Other girly items</li>
-                        </ul>
+                            
+                    <article class="offer-card">
+                        <div class="ph" data-label="Accessories photo">
+                            <img src="images/Hair_accessories.jpeg" alt="">
+                        </div>
+                        <div class="offer-body">
+                            <div class="offer-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-3-4-7-5-8-2s2 6 8 2zm0 0c3-4 7-5 8-2s-2 6-8 2zM12 12l-3 8M12 12l3 8"/></svg>
+                            </div>
+                            <h3>Beauty Accessories</h3>
+                            <ul>
+                                <li>Hair accessories</li>
+                                <li>Other girly items</li>
+                            </ul>
+                            <a
+                                class="link wa"
+                                href="#contact"
+                                data-msg="Hi Modellan’s, I’d like to know more about your accessories."
+                            >
+                                Ask on WhatsApp →
+                            </a>
+                        </div>
                     </article>
-
-                    <article class="card">
-                        <h3>Beauty products</h3>
-
-                        <ul>
-                            <li>Perfumes</li>
-                            <li>Oils</li>
-                            <li>Body mists</li>
-                            <li>Skincare</li>
-                        </ul>
+                            
+                    <article class="offer-card">
+                        <div class="ph" data-label="Products photo">
+                            <img src="images/product.jpg" alt="">
+                        </div>
+                        <div class="offer-body">
+                            <div class="offer-icon">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM8 6h8l1 4v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10z"/></svg>
+                            </div>
+                            <h3>Beauty Products and Tools</h3>
+                            <ul>
+                                <li>Perfumes</li>
+                                <li>Oils</li>
+                                <li>Body mists</li>
+                                <li>Skincare</li>
+                            </ul>
+                            <a
+                                class="link wa"
+                                href="#contact"
+                                data-msg="Hi Modellan’s, I’d like to know more about your beauty products."
+                            >
+                                Ask on WhatsApp →
+                            </a>
+                        </div>
                     </article>
-
                 </div>
             </div>
         </section>
 
+        
         <!-- Why Choose Us -->
 
         <section class="why" id="why">
@@ -606,6 +1446,219 @@
             </div>
         </section>
 
+
+        
+        <!-- Scents -->
+        <section id="scents">
+            <div class="wrap split">
+                <div class="ph big" data-label="Perfumes photo">
+                    <img src="images/perfume6.jpg" alt="">
+                </div>
+                <div>
+                    <span class="eyebrow">Shop the scents</span>
+                    <h2>Find a scent that feels like you</h2>
+                    <div class="tiles">
+                        <a
+                            class="tile wa"
+                            href="#contact"
+                            data-msg="Hi Modellan’s, I’d like to order perfumes."
+                        >
+                            <div class="ph" data-label="">
+                                <img src="images/perfume4.jpg" alt="">
+                                
+                            </div>
+                            <span class="cap">PERFUMES</span>
+                        </a>
+                        <a
+                            class="tile wa"
+                            href="#contact"
+                            data-msg="Hi Modellan’s, I’d like to order body mists."
+                        >
+                            <div class="ph" data-label="">
+                                <img src="images/perfume2.jpg" alt="">
+                                
+                            </div>
+                            <span class="cap">BODY MISTS</span>
+                        </a>
+                        <a
+                            class="tile wa"
+                            href="#contact"
+                            data-msg="Hi Modellan’s, I’d like to order oils."
+                        >
+                            <div class="ph" data-label="">
+                                <img src="images/perfume7.jpg" alt="">
+                                
+                            </div>
+                            <span class="cap">OILS</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hair -->
+        <section class="pink" >
+            <div class="wrap split">
+                <div class="ph big" data-label="Hair photo">
+                    <img src="images/hair2.jpeg" alt="">
+                </div>
+                    
+                <div>
+                    <span class="eyebrow">Hair studio</span>
+                    <h2>Hair that turns heads, every single time</h2>
+                    <p class="t">
+                        From fresh styles to frontal installs and wig makeovers, we get your hair ready for any moment.
+                    </p>
+                    <ul class="checks">
+                        <li>Styling</li>
+                        <li>Frontal installation</li>
+                        <li>Wig revamping</li>
+                        <li>Booking on WhatsApp</li>
+                    </ul>
+                    <a
+                        class="btn fill wa"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, I’d like to book a hair service."
+                    >
+                        Book now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fresh in store -->
+        <section class="fresh">
+            <div class="wrap">
+                <div>
+                    <span class="eyebrow">New in store</span>
+                    <h2>Pretty things, picked for you</h2>
+                    <a
+                        class="btn line wa"
+                        style="margin-top:22px"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, what’s new in the store?"
+                    >
+                        Chat with us
+                    </a>
+                </div>
+                <div class="cards c4">
+                    <a
+                        class="card wa"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, I’d like the price for perfumes."
+                    >
+                        <div class="ph" data-label="Perfumes">
+                            <img src="images/perfume1.jpg" alt="">
+                        </div>
+                            
+                        <h3>Perfumes</h3>
+                        <p>₦5,000 - ₦15,000</p>
+                    </a>
+                    <a
+                        class="card wa"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, I’d like the price for hair accessories."
+                    >
+                        <div class="ph" data-label="Hair accessories">
+                            <img src="images/access1.jpg" alt="">
+                        </div>
+                            
+                        <h3>Hair Accessories</h3>
+                        <p>₦200 - ₦4,000</p>
+                    </a>
+                    <a
+                        class="card wa"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, I’d like the price for body mists."
+                    >
+                        <div class="ph" data-label="Body mists">
+                            <img src="images/perfume3.jpg" alt="">
+                        </div>
+                            
+                        <h3>Body Mists</h3>
+                        <p>₦3,000 - ₦20,000</p>
+                    </a>
+                    <a
+                        class="card wa"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, I’d like the price for skincare."
+                    >
+                        <div class="ph" data-label="Skincare">
+                            <img src="images/oil1.jpg" alt="">
+                        </div>
+                            
+                        <h3>Skincare</h3>
+                        <p>₦1,000- ₦4,000</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nails -->
+        <section class="tint">
+            <div class="wrap split">
+                <div>
+                    <span class="eyebrow">Nails &amp; lashes</span>
+                    <h2>The finishing touch your look deserves</h2>
+                    <p class="t">
+                        Neat nails and full lashes make every outfit feel complete. Book your slot and walk out feeling like the main character.
+                    </p>
+                    <a
+                        class="btn fill wa"
+                        href="#contact"
+                        data-msg="Hi Modellan’s, I’d like to book nails and lashes."
+                    >
+                        Book now
+                    </a>
+                </div>
+                        
+                <div class="panel">
+                    <div class="ph" data-label="Nails &amp; lashes photo">
+                        <img src="images/lash-nail.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Promise -->
+        <div class="promise" id="about">
+            <div class="wrap">
+                <div class="txt">
+                    <span class="eyebrow">Our promise</span>
+                    <h2>Beauty shouldn’t cost a fortune</h2>
+                    <p class="t">
+                        We bring services and products together so you can look good, smell amazing and feel confident without overspending.
+                    </p>
+                    <div class="links">
+                        <a
+                            class="btn line wa"
+                            href="#contact"
+                            data-msg="Hello Modellan’s, I’d like to place an order or book a service."
+                        >
+                            Chat with us
+                        </a>
+                        <a
+                            class="btn"
+                            href="https://wa.me/2349045416865?text=Hello%20Modellan%27s%2C%20I%27d%20like%20to%20place%20an%20order%20or%20book%20a%20service."
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            Whatsapp Group
+                        </a>
+                    </div>
+                </div>
+                    
+                <div class="ph" data-label="Feature photo">
+                    <img src="images/perfume11.jpg" alt="">
+                </div>
+            </div>
+        </div>
+
+
+
+        
         <!-- Contact -->
 
         <section class="contact" id="contact">
@@ -628,6 +1681,7 @@
                             Chat on WhatsApp
                         </a>
                     </div>
+                        
 
                     <div>
                         <h3>Call us</h3>
@@ -653,71 +1707,132 @@
             </div>
         </section>
 
+        <!-- Footer -->
+    
+        <footer>
+            Look Good · Smell Amazing · Feel Confident
+    
+            <small>
+                © <span id="yr">2026</span> Modellan’s Scent &amp; Touch
+            </small>
+    
+            <small>
+                <b>
+                    Designed by  
+                    <u>
+                        <a 
+                        href="https://wa.me/2347073053046?text=Hello%20Peter%20Kent%2C%20I%20would%20like%20to%20have%20my%20own%20landing%20website%20page%20for%20my%20Business."
+                        target="_blank"
+                        rel="noopener">   
+                            Peter Kent
+                        </a>
+                    </u>
+                </b>
+            </small>
+        </footer>
     </main>
 
-    <!-- Footer -->
 
-    <footer>
-        Look Good · Smell Amazing · Feel Confident
 
-        <small>
-            © <span id="yr">2026</span> Modellan’s Scent &amp; Touch
-        </small>
 
-        <small>
-            <b>
-                Designed by  
-                <a 
-                href="https://wa.me/2347073053046?text=Hello%20Peter%20Kent%2C%20I%20would%20like%20to%20have%20my%20own%20landing%20website%20page%20for%20my%20Business."
-                target="_blank"
-                rel="noopener">   
-                    Peter Kent
-                </a>
-            </b>
-        </small>
-    </footer>
+
+    <div class="wa-modal" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waTitle" hidden>
+        <div class="wa-box">
+            <h3 id="waTitle">Continue to WhatsApp?</h3>
+            <p>You'll be taken to WhatsApp to chat with Modellans</p>
+            <div class="wa-actions">
+                <button type="button" class="btn line sm" id="waCancel">Cancel</button>
+                <button type="button" class="btn fill sm" id="waGo">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    
 
     <script>
-        document.getElementById("yr").textContent = new Date().getFullYear();
+        var PHONE = "2349045416865"; // WhatsApp number, change here only
 
-        // Fade-up on scroll
-        // Add the "reveal" class to anything you want to animate.
-        (function () {
-            var selectors = [
-                ".hero h1", ".hero p", ".hero .btns", ".hero .badge",
-                "section h2", "section .lead",
-                ".card", ".points > div",
-                ".contact .box > div",
-                "footer"
-            ].join(",");
+        // WhatsApp links with pre-written messages
+        document.querySelectorAll(".wa[data-msg]").forEach(function (a) {
+            a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(a.dataset.msg);
+            a.target = "_blank"; a.rel = "noopener";
+        });
 
-            var items = document.querySelectorAll(selectors);
-
-            items.forEach(function (el) {
-                el.classList.add("reveal");
-
-                // Stagger siblings slightly so they rise one after another
-                var index = Array.prototype.indexOf.call(el.parentElement.children, el);
-                el.style.setProperty("--d", (index * 0.12) + "s");
-            });
-
-            if (!("IntersectionObserver" in window)) {
-                items.forEach(function (el) { el.classList.add("show"); });
-                return;
-            }
-
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("show");
-                        observer.unobserve(entry.target);
-                    }
+        
+        // Shop tabs filter
+        document.querySelectorAll(".tabs button").forEach(function (b) {
+            b.addEventListener("click", function () {
+                document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.remove("on"); });
+                b.classList.add("on");
+                document.querySelectorAll("#shop .card").forEach(function (c) {
+                    c.hidden = !(b.dataset.f === "all" || c.dataset.c === b.dataset.f);
                 });
-            }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+            });
+        });
 
-            items.forEach(function (el) { observer.observe(el); });
-        })();
+        // Menu button: open/close the nav panel
+        var burger = document.getElementById("burger");
+        var panel = document.getElementById("navpanel");
+        function setMenu(open) {
+            burger.setAttribute("aria-expanded", open ? "true" : "false");
+            burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+            panel.classList.toggle("open", open);
+        }
+        burger.addEventListener("click", function (e) {
+            e.stopPropagation();
+            setMenu(burger.getAttribute("aria-expanded") !== "true");
+        });
+        panel.querySelectorAll("a").forEach(function (a) {
+            a.addEventListener("click", function () { setMenu(false); });
+        });
+        document.addEventListener("click", function (e) {
+            if (!panel.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") { setMenu(false); burger.focus(); }
+        });
+
+        //document.getElementById("yr").textContent = new Date().getFullYear();
+
+        // Header shadow on scroll
+        var header = document.querySelector("header");
+        function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 8); }
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+
+
+
+        // Confirm before opening WhatsApp + tracking
+        var waModal = document.getElementById("waModal");
+        var waGo = document.getElementById("waGo");
+        var waCancel = document.getElementById("waCancel");
+        var waUrl = "";
+        var waMsg = "";
+        
+        function closeWa() { waModal.hidden = true; }
+        
+        document.addEventListener("click", function (e) {
+            var a = e.target.closest("a");
+            if (!a || a.href.indexOf("wa.me/" + PHONE) === -1) return;
+            e.preventDefault();
+            waUrl = a.href;
+            waMsg = a.dataset.msg || "Direct chat";
+            gtag('event', 'whatsapp_dialog_open', { button: waMsg });
+            waModal.hidden = false;
+            waGo.focus();
+        });
+        
+        waGo.addEventListener("click", function () {
+            gtag('event', 'whatsapp_redirect', { button: waMsg, transport_type: 'beacon' });
+            window.open(waUrl, "_blank", "noopener");
+            closeWa();
+        });
+        waCancel.addEventListener("click", closeWa);
+        waModal.addEventListener("click", function (e) { if (e.target === waModal) closeWa(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWa(); });
     </script>
+    <script src="scripts/reveal.js"></script>
 
 </body>
 </html>
