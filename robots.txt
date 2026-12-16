@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modellans.vercel.app/sitemap.xml
